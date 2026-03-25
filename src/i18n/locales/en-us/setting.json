@@ -397,5 +397,15 @@
   "system-file-manager": "System File Manager",
   "agents": "Agents",
   "help-improve-eigent": "Help Improve Eigent",
-  "help-improve-eigent-description": "Allow Eigent to collect anonymous error logs and usage data to improve the service. This is optional and can be changed at any time."
+  "help-improve-eigent-description": "Allow Eigent to collect anonymous error logs and usage data to improve the service. This is optional and can be changed at any time.",
+
+  "brand": "Brand",
+  "brand-name": "Brand Name",
+  "brand-name-placeholder": "Enter your brand name",
+  "brand-logo-light": "Logo (Light Theme)",
+  "brand-logo-dark": "Logo (Dark Theme)",
+  "brand-primary-color": "Primary Color",
+  "brand-upload-logo": "Upload Logo",
+  "brand-reset": "Reset to Default",
+  "brand-preview": "Preview"
 }

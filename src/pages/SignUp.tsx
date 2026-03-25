@@ -27,6 +27,7 @@ import eye from '@/assets/eye.svg';
 import github2 from '@/assets/github2.svg';
 import google from '@/assets/google.svg';
 import eigentLogo from '@/assets/logo/eigent_icon.png';
+import { useBrandStore } from '@/store/brandStore';
 import WindowControls from '@/components/WindowControls';
 import { hasStackKeys } from '@/lib';
 import { useTranslation } from 'react-i18next';
@@ -39,6 +40,8 @@ export default function SignUp() {
   const stackApp = useStackApp();
   const app = HAS_STACK_KEYS ? stackApp : null;
   const { setAuth, initState: _initState } = useAuthStore();
+  const { brandLogoLight } = useBrandStore();
+  const displayLogo = brandLogoLight ?? eigentLogo;
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -341,7 +344,7 @@ export default function SignUp() {
         >
           <div className="relative flex w-80 flex-1 flex-col items-center justify-center pt-8">
             <img
-              src={eigentLogo}
+              src={displayLogo}
               className="absolute left-1/2 top-10 h-16 w-16 -translate-x-1/2"
             />
             <div className="mb-4 flex items-end justify-between self-stretch">
