@@ -13,10 +13,12 @@
 // ========= Copyright 2025-2026 @ Eigent.ai All Rights Reserved. =========
 
 import { useAuthStore } from '@/store/authStore';
+import { useBrandStore } from '@/store/brandStore';
 import { useEffect } from 'react';
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const { appearance } = useAuthStore();
+  const { primaryColor } = useBrandStore();
 
   useEffect(() => {
     // set data-theme attribute based on appearance
@@ -39,6 +41,16 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         root.setAttribute('data-theme', 'light');
     }
   }, [appearance]);
+
+  // apply brand primary color as CSS variable
+  useEffect(() => {
+    const root = document.documentElement;
+    if (primaryColor) {
+      root.style.setProperty('--brand-primary', primaryColor);
+    } else {
+      root.style.removeProperty('--brand-primary');
+    }
+  }, [primaryColor]);
 
   // initialize theme
   useEffect(() => {

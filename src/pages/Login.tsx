@@ -25,6 +25,7 @@ import { useTranslation } from 'react-i18next';
 
 import background from '@/assets/background.png';
 import eigentLogo from '@/assets/logo/eigent_icon.png';
+import { useBrandStore } from '@/store/brandStore';
 
 const HAS_STACK_KEYS = hasStackKeys();
 const IS_LOCAL_MODE = import.meta.env.VITE_USE_LOCAL_PROXY === 'true';
@@ -41,6 +42,8 @@ export default function Login() {
     setInitState,
     setIsFirstLaunch,
   } = useAuthStore();
+  const { brandLogoLight } = useBrandStore();
+  const displayLogo = brandLogoLight ?? eigentLogo;
   const navigate = useNavigate();
   const location = useLocation();
   const { t } = useTranslation();
@@ -308,7 +311,7 @@ export default function Login() {
   const renderLocalMode = () => (
     <div className="relative flex w-80 flex-1 flex-col items-center justify-center pt-8">
       <img
-        src={eigentLogo}
+        src={displayLogo}
         className="absolute left-1/2 top-10 h-16 w-16 -translate-x-1/2"
       />
       <div className="mb-8 text-heading-lg font-bold text-text-heading">
@@ -337,7 +340,7 @@ export default function Login() {
   const renderHybridMode = () => (
     <div className="relative flex w-80 flex-1 flex-col items-center justify-center pt-8">
       <img
-        src={eigentLogo}
+        src={displayLogo}
         className="absolute left-1/2 top-10 h-16 w-16 -translate-x-1/2"
       />
       <div className="mb-4 text-heading-lg font-bold text-text-heading">

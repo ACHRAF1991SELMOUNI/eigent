@@ -18,10 +18,12 @@ import VerticalNavigation, {
   type VerticalNavItem,
 } from '@/components/Navigation';
 import useAppVersion from '@/hooks/use-app-version';
+import Brand from '@/pages/Setting/Brand';
 import General from '@/pages/Setting/General';
 import Privacy from '@/pages/Setting/Privacy';
 import { useAuthStore } from '@/store/authStore';
-import { Fingerprint, Settings, TagIcon } from 'lucide-react';
+import { useBrandStore } from '@/store/brandStore';
+import { Fingerprint, Palette, Settings, TagIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -31,8 +33,11 @@ export default function Setting() {
   const location = useLocation();
   const version = useAppVersion();
   const { appearance } = useAuthStore();
+  const { brandLogoLight, brandLogoDark } = useBrandStore();
   const { t } = useTranslation();
-  const logoSrc = appearance === 'dark' ? logoWhite : logoBlack;
+  const logoSrc = appearance === 'dark'
+    ? (brandLogoDark ?? logoWhite)
+    : (brandLogoLight ?? logoBlack);
   // Setting menu configuration
   const settingMenus = [
     {
@@ -46,6 +51,12 @@ export default function Setting() {
       name: t('setting.privacy'),
       icon: Fingerprint,
       path: '/setting/privacy',
+    },
+    {
+      id: 'brand',
+      name: t('setting.brand'),
+      icon: Palette,
+      path: '/setting/brand',
     },
   ];
   // Initialize tab from URL once, then manage locally without routing
@@ -123,6 +134,7 @@ export default function Setting() {
           <div className="gap-4 flex flex-col">
             {activeTab === 'general' && <General />}
             {activeTab === 'privacy' && <Privacy />}
+            {activeTab === 'brand' && <Brand />}
           </div>
         </div>
       </div>
